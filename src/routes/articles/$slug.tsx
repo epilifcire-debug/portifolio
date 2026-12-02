@@ -16,7 +16,7 @@ export const Route = createFileRoute("/articles/$slug")({
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `https://efcsys.com/articles/${params.slug}` }],
+    links: [{ rel: "canonical", href: `https://www.efcsys.com/articles/${params.slug}` }],
   }),
   component: ArticlePage,
 });
@@ -60,7 +60,7 @@ function ArticlePage() {
     dateModified: data.updated_at,
     author: { "@type": "Organization", name: "EFC Tecnologia" },
     publisher: { "@type": "Organization", name: "EFC Tecnologia" },
-    mainEntityOfPage: `https://efcsys.com/articles/${data.slug}`,
+    mainEntityOfPage: `https://www.efcsys.com/articles/${data.slug}`,
     ...(data.cover_image ? { image: data.cover_image } : {}),
   };
 

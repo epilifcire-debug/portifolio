@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { projects } from "@/data/projects";
 
-const BASE_URL = "https://efcsys.com";
+const BASE_URL = "https://www.efcsys.com";
 
 interface SitemapEntry {
   path: string;

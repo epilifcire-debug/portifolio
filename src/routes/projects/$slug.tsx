@@ -32,7 +32,7 @@ export const Route = createFileRoute("/projects/$slug")({
               "@type": "CreativeWork",
               name: loaderData.name,
               description: loaderData.short,
-              url: `https://efcsys.com/projects/${loaderData.slug}`,
+              url: `https://www.efcsys.com/projects/${loaderData.slug}`,
               creator: { "@type": "Organization", name: "EFC Tecnologia" },
             }),
           },

@@ -86,7 +86,7 @@
     "typescript-eslint": "^8.56.1",
     "vite": "^8.1.5"
   },
-  "version": "1.0.4",
+  "version": "1.0.5",
   "overrides": {
     "entities": "4.5.0",
     "cross-spawn": "^7.1.2"

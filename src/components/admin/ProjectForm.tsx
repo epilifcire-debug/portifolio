@@ -481,7 +481,7 @@ export function ProjectForm({
                     {form.og_description || form.seo_description || form.short_description || "Descrição do projeto"}
                   </p>
                   <p className="mt-2 text-[10px] uppercase tracking-wide text-muted-foreground/70">
-                    efcsys.com/projects/{form.slug || "slug"}
+                    www.efcsys.com/projects/{form.slug || "slug"}
                   </p>
                 </div>
               </div>
