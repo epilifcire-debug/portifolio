@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HealthRouteImport } from './routes/health'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as TechnologiesRouteImport } from './routes/technologies'
 import { Route as VitrineRouteImport } from './routes/vitrine'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -56,6 +57,11 @@ const HealthRoute = HealthRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsRoute = SkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TechnologiesRoute = TechnologiesRouteImport.update({
@@ -101,6 +107,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/health': typeof HealthRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/skills': typeof SkillsRoute
   '/technologies': typeof TechnologiesRoute
   '/vitrine': typeof VitrineRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/health': typeof HealthRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/skills': typeof SkillsRoute
   '/technologies': typeof TechnologiesRoute
   '/vitrine': typeof VitrineRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/health': typeof HealthRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/skills': typeof SkillsRoute
   '/technologies': typeof TechnologiesRoute
   '/vitrine': typeof VitrineRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/health'
     | '/sitemap.xml'
+    | '/skills'
     | '/technologies'
     | '/vitrine'
     | '/admin'
@@ -165,6 +175,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/health'
     | '/sitemap.xml'
+    | '/skills'
     | '/technologies'
     | '/vitrine'
     | '/admin'
@@ -181,6 +192,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/health'
     | '/sitemap.xml'
+    | '/skills'
     | '/technologies'
     | '/vitrine'
     | '/_authenticated/admin'
@@ -198,6 +210,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   HealthRoute: typeof HealthRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SkillsRoute: typeof SkillsRoute
   TechnologiesRoute: typeof TechnologiesRoute
   VitrineRoute: typeof VitrineRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
@@ -255,6 +268,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skills': {
+      id: '/skills'
+      path: '/skills'
+      fullPath: '/skills'
+      preLoaderRoute: typeof SkillsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/technologies': {
@@ -328,6 +348,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   HealthRoute: HealthRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SkillsRoute: SkillsRoute,
   TechnologiesRoute: TechnologiesRoute,
   VitrineRoute: VitrineRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,

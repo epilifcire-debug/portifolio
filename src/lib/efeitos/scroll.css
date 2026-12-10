@@ -1,0 +1,53 @@
+/* animacoes-scroll — EFCsys. Só CSS, sem JS e sem dependência. Cada efeito liga por atributo data-* (ver SKILL.md).
+   As animações ligadas à rolagem só rodam em navegador com animation-timeline e sem "reduzir movimento".
+   Fora disso o conteúdo aparece parado e legível: nada fica escondido. */
+
+/* 3. Snap: as seções grudam uma por tela. Use no container que rola (ou no <html> para a página inteira). */
+[data-scroll-snap] { scroll-snap-type: y mandatory; overflow-y: auto; overscroll-behavior-y: contain; }
+html[data-scroll-snap] { overflow-y: visible; }
+[data-scroll-snap] > * { scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* 4. Stacking: cada card gruda um pouco abaixo do anterior e o próximo pousa por cima. */
+[data-scroll-stack] { display: grid; gap: var(--stack-space, 40vh); }
+[data-scroll-stack] > * { position: sticky; top: calc(var(--stack-top, 16px) + var(--i, 0) * var(--stack-step, 12px)); }
+[data-scroll-stack] > :nth-child(2) { --i: 1; }
+[data-scroll-stack] > :nth-child(3) { --i: 2; }
+[data-scroll-stack] > :nth-child(4) { --i: 3; }
+[data-scroll-stack] > :nth-child(5) { --i: 4; }
+[data-scroll-stack] > :nth-child(n+6) { --i: 5; }
+
+/* 5. Shrink header: o header gruda deixando só a faixa de baixo visível; o título encolhe junto. */
+[data-scroll="shrink-header"] { position: sticky; top: calc(var(--header-collapse, 48px) * -1); z-index: 40; }
+[data-scroll="shrink-header"] [data-shrink] { transform-origin: left bottom; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* 1. Zoom out: o hero encolhe para dentro da página ao sair da tela. */
+    [data-scroll="zoom-out"] { animation: efc-zoom-out linear both; animation-timeline: view(); animation-range: exit 0% exit 80%; transform-origin: 50% 0; }
+    @keyframes efc-zoom-out { to { transform: scale(var(--zoom-to, .86)); opacity: .55; border-radius: var(--zoom-radius, 28px); } }
+
+    /* 2. Blur in: o conteúdo entra desfocado e ganha foco. */
+    [data-scroll="blur-in"] { animation: efc-blur-in linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    @keyframes efc-blur-in { from { filter: blur(var(--blur-from, 12px)); opacity: 0; transform: translateY(24px); } }
+
+    /* 4. Stacking: o card de baixo escurece e recua um pouco quando o próximo chega. */
+    [data-scroll-stack] > * { animation: efc-stack-back linear both; animation-timeline: view(); animation-range: exit-crossing 0% exit-crossing 100%; }
+    @keyframes efc-stack-back { to { transform: scale(.94); opacity: .6; } }
+
+    /* 5. Shrink header: o título encolhe nos primeiros pixels da rolagem. */
+    [data-scroll="shrink-header"] [data-shrink] { animation: efc-shrink linear both; animation-timeline: scroll(); animation-range: 0 var(--header-collapse, 48px); }
+    @keyframes efc-shrink { to { transform: scale(var(--shrink-to, .7)); } }
+
+    /* 6. Tilt in: o card gira para a posição ao entrar. */
+    [data-scroll="tilt-in"] { animation: efc-tilt-in linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; transform-origin: 50% 100%; }
+    @keyframes efc-tilt-in { from { transform: perspective(900px) rotateX(var(--tilt-from, 35deg)) translateY(40px); opacity: 0; } }
+
+    /* 8. Mask reveal: o conteúdo aparece por uma máscara que sobe de baixo. */
+    [data-scroll="mask-reveal"] { animation: efc-mask linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+    @keyframes efc-mask { from { clip-path: inset(100% 0 0 0 round var(--mask-radius, 16px)); } to { clip-path: inset(0 0 0 0 round var(--mask-radius, 16px)); } }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-snap] { scroll-snap-type: none; }
+}

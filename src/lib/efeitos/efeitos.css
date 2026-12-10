@@ -1,0 +1,43 @@
+/* efeitos-site — EFCsys. Sem dependências. Cada efeito liga por atributo data-* (ver SKILL.md). */
+
+/* 5. Sticky nav: só CSS. Ganha sombra quando a página rola (classe posta pelo efeitos.js). */
+.sticky-nav { position: sticky; top: 0; z-index: 50; transition: box-shadow .25s, background-color .25s; }
+.sticky-nav.is-stuck { box-shadow: 0 6px 24px rgb(0 0 0 / .18); }
+
+/* 4. Scroll reveal */
+[data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .6s ease-out, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* 1. Botão magnético e 3. Tilt card: o JS só escreve variáveis */
+[data-magnetic] { transform: translate(var(--mx, 0), var(--my, 0)); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+[data-tilt] { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .2s ease-out; transform-style: preserve-3d; }
+
+/* 2. Spotlight: brilho que segue o mouse dentro do elemento */
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(220px circle at var(--sx, 50%) var(--sy, 50%), var(--spot-color, rgb(255 255 255 / .14)), transparent 70%); }
+[data-spotlight]:hover::before { opacity: 1; }
+
+/* 7. Marquee: duplique o conteúdo dentro de .marquee-track (o JS faz isso) */
+[data-marquee] { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; gap: var(--marquee-gap, 12px); animation: efc-marquee var(--marquee-speed, 30s) linear infinite; }
+[data-marquee]:hover .marquee-track { animation-play-state: paused; }
+@keyframes efc-marquee { to { transform: translateX(calc(-50% - var(--marquee-gap, 12px) / 2)); } }
+
+/* 8. Typewriter: cursor piscando; .sr-only guarda o texto inteiro para leitor de tela */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[data-typewriter]::after { content: "|"; margin-left: 1px; animation: efc-blink 1s steps(1) infinite; }
+@keyframes efc-blink { 50% { opacity: 0; } }
+
+/* 10. Cursor personalizado: só com mouse; campos e links mantêm o cursor deles */
+.efc-cursor { position: fixed; top: 0; left: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; border: 1.5px solid var(--cursor-color, currentColor); border-radius: 50%; pointer-events: none; z-index: 9999; transition: width .2s, height .2s, margin .2s, opacity .2s; opacity: 0; }
+.efc-cursor.is-hover { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+@media (hover: hover) and (pointer: fine) { body.has-efc-cursor .efc-cursor { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  [data-magnetic], [data-tilt] { transform: none; }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
+  [data-typewriter]::after { animation: none; }
+  .efc-cursor { display: none; }
+}
