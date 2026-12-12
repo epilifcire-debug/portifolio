@@ -253,14 +253,23 @@ function Skills() {
                 <h3 className="font-mono text-sm font-semibold text-foreground">{s.name}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{s.description}</p>
                 {s.name === "originkit" && (
+                  <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-1">
+                  <a
+                    href="/componentes.html"
+                    target="_blank"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                  >
+                    Ver os modelos <ArrowUpRight className="size-4" />
+                  </a>
                   <a
                     href="https://originkit.dev"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto inline-flex items-center gap-1 pt-1 text-sm font-semibold text-primary hover:underline"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
                   >
                     originkit.dev <ArrowUpRight className="size-4" />
                   </a>
+                  </div>
                 )}
               </article>
             ))}
