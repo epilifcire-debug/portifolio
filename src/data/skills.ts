@@ -6,7 +6,7 @@ export const skills: SkillItem[] = [
   { name: "efcsys-standard", area: "Base", description: "Regra-base de todo projeto: como criar, alterar, validar e entregar com segurança e sem retrabalho." },
   { name: "design-direction", area: "Visual", description: "Identidade de cada cliente antes de desenhar, para nenhuma interface sair com cara de template." },
   { name: "ui-ux", area: "Visual", description: "Telas responsivas e acessíveis, telas de erro e de atualização com a identidade do app." },
-  { name: "efeitos-site", area: "Visual", description: "10 efeitos de site e o indicador que estica no menu, em CSS e JS sem dependência." },
+  { name: "efeitos-site", area: "Visual", description: "10 efeitos de site, o indicador que estica no menu e o login com onda, em CSS e JS sem dependência." },
   { name: "animacoes-scroll", area: "Visual", description: "8 animações ligadas à rolagem, só com CSS, leves no celular." },
   { name: "originkit", area: "Visual", description: "Acervo curado de componentes animadas da Originkit (originkit.dev), filtrado para os projetos EFC." },
   { name: "pwa", area: "Entrega", description: "Apps instaláveis no celular: manifest, ícones, cache, modo offline e aviso de nova versão." },

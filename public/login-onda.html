@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login com onda — Wine e Técnica</title>
+<meta name="claude:search" content="Demonstração interativa de tela de login com animação de onda que troca entre entrar e criar conta. Dois modelos: um preto e dourado para uma academia e outro preto e branco perolado para uma gestão de obras. Clique em Criar conta ou Entrar para ver a onda curva cobrir o card e revelar o formulário espelhado.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Archivo:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;background:var(--stage);color:var(--ink);transition:background .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Wine Barbell Club: #0A0A0A + #B49B63 + branco */
+[data-m=wine]{--stage:#141210;--panel:#0A0A0A;--panel-ink:#fff;--accent:#B49B63;--paper:#FAF8F3;--ink:#17150F;--muted:#6E6656;--field:#F1EDE3;--line:#E2DCCD;--btn:#B49B63;--btn-ink:#0A0A0A;--wave:#0A0A0A;--wave-edge:#B49B63;--title:'Barlow Condensed';--body:Barlow}
+/* Técnica Gestão: preto + branco perolado */
+[data-m=tecnica]{--stage:#E9E6DF;--panel:#0B0B0C;--panel-ink:#F4F2EE;--accent:#D9D4C9;--paper:#F7F5F1;--ink:#111113;--muted:#66625B;--field:#EFECE6;--line:#DDD8CE;--btn:#0B0B0C;--btn-ink:#F7F5F1;--wave:#0B0B0C;--wave-edge:#D9D4C9;--title:Archivo;--body:Archivo}
+</style>
+</head>
+<body data-m="wine">
+
+<style>
+.top{display:flex;justify-content:center;padding:20px 16px 0}
+.seg{display:inline-flex;background:color-mix(in srgb,var(--paper) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;padding:4px;gap:4px}
+.seg button{font:600 15px var(--body),sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;color:color-mix(in srgb,var(--accent) 80%,var(--ink));cursor:pointer}
+[data-m=wine] .seg button{color:#CFC2A2}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--panel)}
+[data-m=tecnica] .seg{background:#fff;border-color:var(--line)}
+[data-m=tecnica] .seg button{color:#4A4741}
+[data-m=tecnica] .seg button[aria-pressed=true]{background:var(--panel);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<div class="top"><div class="seg" role="group" aria-label="Modelo">
+  <button id="m-wine" aria-pressed="true">Wine Barbell Club</button>
+  <button id="m-tecnica" aria-pressed="false">Técnica Gestão</button>
+</div></div>
+
+<style>
+main{display:grid;place-items:center;padding:24px 16px 40px}
+.card{position:relative;width:min(960px,100%);min-height:580px;background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -28px rgb(0 0 0/.55);font-family:var(--body),sans-serif}
+.brand{position:absolute;inset:0 auto 0 0;width:56%;background:var(--panel);color:var(--panel-ink);clip-path:ellipse(100% 125% at 0% 50%);padding:44px 18% 44px 48px;display:flex;flex-direction:column;overflow:hidden}
+.signup .brand{inset:0 0 0 auto;clip-path:ellipse(100% 125% at 100% 50%);padding:44px 48px 44px 18%}
+.logo{display:flex;align-items:center;gap:10px;font:700 15px var(--title),sans-serif;letter-spacing:.06em}
+.bars{display:grid;gap:3px}.bars i{display:block;width:22px;height:4px;background:currentColor;border-radius:1px}
+[data-m=wine] .bars,[data-m=tecnica] .wmark{display:none}
+.wmark{color:var(--accent);font-size:17px}
+[data-m=tecnica] .logo{letter-spacing:.02em}
+.brand h1{font:700 clamp(36px,4.4vw,52px)/1.02 var(--title),sans-serif;margin:auto 0 12px;position:relative;z-index:1}
+[data-m=wine] .brand h1{text-transform:uppercase}
+.brand p{margin:0;max-width:30ch;color:color-mix(in srgb,var(--panel-ink) 72%,transparent);position:relative;z-index:1}
+.brand .tag{color:var(--accent);font-weight:600;margin-bottom:8px}
+.deco{position:absolute;pointer-events:none}
+/* Wine: anilhas */
+.plate{border-radius:50%;border:2px solid var(--accent);opacity:.55}
+.plate::after{content:"";position:absolute;inset:22%;border-radius:50%;border:1px solid var(--accent)}
+.plate::before{content:"";position:absolute;inset:44%;border-radius:50%;background:var(--accent)}
+.p1{width:220px;height:220px;left:24%;bottom:-70px}.p2{width:110px;height:110px;left:-40px;top:38%;opacity:.3}
+.signup .p1{left:auto;right:18%}.signup .p2{left:auto;right:-40px}
+/* Técnica: traço de planta */
+.grid{inset:0;background:repeating-linear-gradient(0deg,transparent 0 39px,rgb(255 255 255/.05) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgb(255 255 255/.05) 39px 40px)}
+.beam{width:260px;height:260px;left:20%;bottom:-90px;border:1px solid var(--accent);opacity:.35;transform:rotate(45deg)}
+.signup .beam{left:auto;right:16%}
+[data-m=wine] .grid,[data-m=wine] .beam,[data-m=tecnica] .plate{display:none}
+
+.side{position:relative;margin-left:54%;width:46%;min-height:580px;padding:48px 52px;display:flex;flex-direction:column;justify-content:center;color:var(--ink)}
+.signup .side{margin-left:0}
+.side h2{font:700 32px/1.05 var(--title),sans-serif;margin:0 0 4px}
+[data-m=wine] .side h2{font-size:38px;text-transform:uppercase}
+.side .sub{margin:0 0 22px;color:var(--muted);font-size:15px}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}
+label small{font-weight:400}
+.in{display:flex;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+.in:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+[data-m=tecnica] .in:focus-within{border-color:#111;box-shadow:0 0 0 3px rgb(17 17 19/.12)}
+.in input{flex:1;font:16px var(--body),sans-serif;color:var(--ink);background:none;border:0;outline:0;padding:12px 14px;min-height:46px}
+.in button{font:600 12px var(--body),sans-serif;border:0;background:none;color:var(--muted);min-height:44px;padding:0 14px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);flex-wrap:wrap;gap:8px}
+.row label{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px}
+.row input{accent-color:var(--btn);width:18px;height:18px}
+a,.link{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent)}
+.link{background:none;border:0;font:inherit;cursor:pointer;padding:6px 2px;min-height:44px}
+.primary{font:700 16px var(--body),sans-serif;min-height:48px;border:0;border-radius:12px;background:var(--btn);color:var(--btn-ink);cursor:pointer;margin-top:6px;transition:transform .15s,filter .2s}
+[data-m=wine] .primary{font-family:var(--title);font-size:18px;letter-spacing:.06em;text-transform:uppercase}
+.primary:hover{filter:brightness(1.07)}.primary:active{transform:scale(.98)}
+.primary:focus-visible,.link:focus-visible,.in button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.swap{text-align:center;font-size:14px;color:var(--muted);margin:14px 0 0}
+.sig{text-align:center;font-size:12px;color:var(--muted);margin-top:18px;line-height:1.3}
+.sig a{font-weight:600;color:var(--muted);text-decoration-color:var(--line)}
+.msg{min-height:20px;font-size:13px;color:var(--muted);margin:0}
+.pane[hidden],label[hidden]{display:none}
+
+.wave,.edge{position:absolute;inset:0;z-index:5;background:var(--wave);clip-path:polygon(110% 0,110% 0,110% 100%,110% 100%);pointer-events:none}
+.edge{z-index:4;background:var(--wave-edge)}
+
+@media (max-width:720px){
+  .card{min-height:0;border-radius:18px}
+  .brand,.signup .brand{position:relative;inset:auto;width:100%;height:230px;clip-path:ellipse(130% 100% at 50% 0%);padding:24px 24px 40px}
+  .brand h1{font-size:34px}
+  .side,.signup .side{margin:0;width:100%;min-height:0;padding:20px 22px 28px}
+  .p1,.signup .p1{width:150px;height:150px;left:auto;right:-30px;bottom:-40px}
+  .beam,.signup .beam{left:auto;right:-60px}
+}
+</style>
+<main>
+<div class="card" id="card" aria-live="polite">
+  <div class="brand">
+    <div class="deco grid"></div><div class="deco beam"></div>
+    <div class="deco plate p1"></div><div class="deco plate p2"></div>
+    <div class="logo"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="wmark" aria-hidden="true">◆</span><span id="lname">WINE BARBELL CLUB</span></div>
+    <p class="tag" id="btag">Bem-vindo de volta</p>
+    <h1 id="btitle">Bora treinar</h1>
+    <p id="btext">Entre para ver suas aulas, reservar horários e acompanhar seu plano.</p>
+  </div>
+
+  <div class="side">
+    <section class="pane" id="p-in">
+      <h2>Entrar</h2>
+      <p class="sub" id="in-sub">Use seu usuário ou e-mail.</p>
+      <form id="f-in" novalidate>
+        <label>Usuário ou e-mail<span class="in"><input id="in-user" autocomplete="username" required></span></label>
+        <label>Senha<span class="in"><input id="in-pass" type="password" autocomplete="current-password" required><button type="button" data-show="in-pass" aria-label="Mostrar senha">MOSTRAR</button></span></label>
+        <div class="row"><label><input type="checkbox" checked> Lembrar de mim</label><a href="#esqueci">Esqueci a senha</a></div>
+        <p class="msg" id="in-msg"></p>
+        <button class="primary">Entrar</button>
+      </form>
+      <p class="swap">Não tem conta? <button class="link" data-go="up">Criar conta</button></p>
+    </section>
+
+    <section class="pane" id="p-up" hidden>
+      <h2>Criar conta</h2>
+      <p class="sub">Leva um minuto. Sem confirmação por e-mail.</p>
+      <form id="f-up" novalidate>
+        <label>Nome completo<span class="in"><input autocomplete="name" required></span></label>
+        <label>Usuário<span class="in"><input autocomplete="username" required></span></label>
+        <label id="up-wa">WhatsApp<span class="in"><input type="tel" inputmode="tel" autocomplete="tel" placeholder="(79) 9 9999-9999" id="wa"></span></label>
+        <label>E-mail <small>(opcional)</small><span class="in"><input type="email" autocomplete="email"></span></label>
+        <label>Senha<span class="in"><input id="up-pass" type="password" autocomplete="new-password" required><button type="button" data-show="up-pass" aria-label="Mostrar senha">MOSTRAR</button></span></label>
+        <p class="msg" id="up-msg"></p>
+        <button class="primary">Criar conta</button>
+      </form>
+      <p class="swap">Já tem conta? <button class="link" data-go="in">Entrar</button></p>
+    </section>
+
+    <p class="sig">by: <a href="https://www.efcsys.com">efcsys</a><br>v1.0.0</p>
+  </div>
+
+  <div class="edge" id="edge"></div>
+  <div class="wave" id="wave"></div>
+</div>
+</main>
+
+<script>
+{
+const ROWS = 32, DUR = 1300, SPREAD = 0.38;
+const M = {
+  wine: {name:'WINE BARBELL CLUB', in:['Bem-vindo de volta','Bora treinar','Entre para ver suas aulas, reservar horários e acompanhar seu plano.'], up:['Primeira vez aqui?','Entre pro crew','Crie sua conta, escolha um plano e reserve sua primeira aula na Atalaia.'], wa:true},
+  tecnica: {name:'TÉCNICA', in:['Gestão de obras','Bem-vindo de volta','Acompanhe obras, cronogramas, RDOs e o financeiro em um só lugar.'], up:['Novo acesso','Olá, vamos começar','Crie seu acesso para acompanhar o andamento da sua obra.'], wa:false}
+};
+const card = document.getElementById('card'), wave = document.getElementById('wave'), edge = document.getElementById('edge');
+const $ = id => document.getElementById(id);
+let model = 'wine', mode = 'in', busy = false;
+
+// Início de cada faixa (0..1): um arco suave descendo a borda; fase nova a cada troca.
+function rowOffsets() {
+  const a = Math.random() * Math.PI * 2;
+  const raw = Array.from({length: ROWS}, (_, i) => Math.sin(a + i * 0.1));
+  const lo = Math.min(...raw), hi = Math.max(...raw);
+  return raw.map(v => hi === lo ? 0.5 : (v - lo) / (hi - lo));
+}
+console.assert(rowOffsets().every(v => v >= 0 && v <= 1), 'rowOffsets fora de 0..1');
+
+const clamp = t => t < 0 ? 0 : t > 1 ? 1 : t;
+const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
+const x = (p, off) => 106 - 112 * ease(clamp((p - off * SPREAD) / (1 - SPREAD)));
+
+function shape(ta, tb, oa, ob) {
+  const a = clamp(ta * 2), b = clamp(tb * 2 - 1), pts = [], back = [];
+  for (let i = 0; i < ROWS; i++) {
+    const y = (i / (ROWS - 1) * 102 - 1).toFixed(2);
+    pts.push(`${x(a, oa[i]).toFixed(2)}% ${y}%`);
+    back.unshift(`${x(b, ob[i]).toFixed(2)}% ${y}%`);
+  }
+  return `polygon(${pts.concat(back).join(',')})`;
+}
+
+function paint() {
+  const d = M[model], t = d[mode];
+  $('lname').textContent = d.name;
+  [$('btag').textContent, $('btitle').textContent, $('btext').textContent] = t;
+  $('up-wa').hidden = !d.wa;
+  $('wa').required = d.wa;
+  card.classList.toggle('signup', mode === 'up');
+  $('p-in').hidden = mode !== 'in';
+  $('p-up').hidden = mode !== 'up';
+}
+
+function go(next) {
+  if (busy || next === mode) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { mode = next; paint(); return; }
+  busy = true;
+  const oa = rowOffsets(), ob = rowOffsets(), t0 = performance.now();
+  let swapped = false;
+  (function frame(now) {
+    const t = clamp((now - t0) / DUR);
+    wave.style.clipPath = shape(t, t, oa, ob);
+    edge.style.clipPath = shape(t + .007, t - .007, oa, ob); // filete na cor de destaque nas bordas da onda
+    if (!swapped && t >= .5) { swapped = true; mode = next; paint(); }
+    if (t < 1) requestAnimationFrame(frame);
+    else { busy = false; wave.style.clipPath = edge.style.clipPath = ''; card.querySelector('#p-' + mode + ' input').focus({preventScroll: true}); }
+  })(t0);
+}
+
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g) go(g.dataset.go);
+  const s = e.target.closest('[data-show]');
+  if (s) {
+    const i = $(s.dataset.show), show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    s.textContent = show ? 'OCULTAR' : 'MOSTRAR';
+    s.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+  }
+});
+
+['wine', 'tecnica'].forEach(k => $('m-' + k).addEventListener('click', () => {
+  if (busy) return;
+  model = k;
+  document.body.dataset.m = k;
+  $('m-wine').setAttribute('aria-pressed', k === 'wine');
+  $('m-tecnica').setAttribute('aria-pressed', k === 'tecnica');
+  paint();
+}));
+
+$('wa').addEventListener('input', e => {
+  const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+  e.target.value = d.length > 7 ? `(${d.slice(0,2)}) ${d.slice(2,3)} ${d.slice(3,7)}-${d.slice(7)}` : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
+});
+
+['in', 'up'].forEach(k => $('f-' + k).addEventListener('submit', e => {
+  e.preventDefault();
+  const bad = [...e.target.querySelectorAll('input[required]')].find(i => !i.value.trim());
+  $(k + '-msg').textContent = bad ? 'Preencha o campo destacado para continuar.' : 'Demonstração: nenhum dado é enviado.';
+  if (bad) bad.focus();
+}));
+
+paint();
+}
+</script>
+</body>
+</html>
