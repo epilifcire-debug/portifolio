@@ -261,6 +261,13 @@ function Skills() {
                     >
                       Ver o login com onda <ArrowUpRight className="size-4" />
                     </a>
+                    <a
+                      href="/transicoes-login.html"
+                      target="_blank"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                    >
+                      Ver as transições de login <ArrowUpRight className="size-4" />
+                    </a>
                   </div>
                 )}
                 {s.name === "originkit" && (
