@@ -1,2 +1,2 @@
 // Versão exibida na tela de login para conferir se o deploy atualizou.
-export const APP_VERSION = "v1.3.0";
+export const APP_VERSION = "v1.3.1";

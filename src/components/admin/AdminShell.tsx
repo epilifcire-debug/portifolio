@@ -3,6 +3,7 @@ import { LayoutDashboard, FolderKanban, Tags, Cpu, Image as ImageIcon, Mail, Set
 import { Link, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { useQueryClient } from "@tanstack/react-query";
+import { APP_VERSION } from "@/lib/version";
 
 export type AdminTab =
   | "dashboard"
@@ -107,6 +108,9 @@ export function AdminShell({
                 <LogOut className="size-4" /> Sair
               </button>
             </nav>
+            <p className="mt-3 px-3 text-xs text-muted-foreground">
+              <a href="https://www.efcsys.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary">by: efcsys</a> · {APP_VERSION}
+            </p>
           </div>
         </aside>
 

@@ -20,7 +20,8 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  // cadastro aberto deixava qualquer visitante criar conta e ler as mensagens de contato; só o Eric entra
+  const mode = "signin" as "signin" | "signup";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -103,15 +104,10 @@ function AuthPage() {
             </button>
           </form>
 
-          <button
-            type="button"
-            onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-            className="mt-4 text-xs text-primary"
-          >
-            {mode === "signin" ? "Primeiro acesso? Criar conta" : "Já tenho conta. Entrar"}
-          </button>
         </div>
-        <p className="mt-6 text-center text-xs text-muted-foreground">{APP_VERSION}</p>
+        <p className="mt-6 text-center text-xs text-muted-foreground">
+          <a href="https://www.efcsys.com" className="hover:text-primary">by: efcsys</a> · {APP_VERSION}
+        </p>
       </div>
     </section>
   );

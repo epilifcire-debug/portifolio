@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 const logo = { url: "/brand/logo-efc.png" };
 const signature = { url: "/brand/efcsys-signature.png" };
 import CircuitBackground from "@/components/CircuitBackground";
+import { APP_VERSION } from "@/lib/version";
 
 const NAV = [
   { to: "/", label: "Início" },
@@ -88,6 +89,9 @@ export function Footer() {
           loading="lazy"
           className="mx-auto h-auto w-full max-w-md object-contain"
         />
+        <p className="mt-3 text-xs text-muted-foreground">
+          <a href="https://www.efcsys.com" className="hover:text-primary">by: efcsys</a> · {APP_VERSION}
+        </p>
       </div>
     </footer>
   );
