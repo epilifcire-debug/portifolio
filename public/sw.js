@@ -1,5 +1,5 @@
 // Troque a versão a cada publicação: o site mostra o aviso "Tem versão nova" e limpa o cache antigo.
-const VERSAO = "efc-v1.3.1";
+const VERSAO = "efc-v1.3.2";
 const OFFLINE = "/offline.html";
 const PRECACHE = [OFFLINE, "/manifest.webmanifest", "/icons/icon-192.png", "/brand/logo-efc.png"];
 
