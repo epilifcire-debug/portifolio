@@ -21,5 +21,9 @@ Códigos de reserva (o Supabase não tem); "lembrar aparelho"; trocar de celular
 - **Senha vazada antes do cadastro:** quem tiver a senha pode cadastrar o próprio celular primeiro. o Eric cadastra logo depois de publicar e então roda o SQL obrigatório.
 - **Voltar atrás:** restaurar o deploy anterior na Shard. Para tirar do banco, recriar as duas funções como nas migrações de 04/08 e 28/08.
 
+- **Limite de tentativas:** é o do próprio Supabase para conferir códigos (Authentication → Rate Limits). Conferir o valor antes de ligar o modo obrigatório.
+- **Antes do modo obrigatório:** testar a saída do celular perdido (o `delete` acima) com uma conta de teste no projeto de verdade, e guardar fora do celular os códigos de recuperação da conta do Supabase, porque o painel do Supabase também pede o autenticador.
+- **Recarregar no meio do cadastro** gera outro QR: ler o QR novo.
+
 ## Testes
 `bash tests/db/duas-etapas.sh` (Postgres 16 local com as funções do Supabase imitadas): 9 casos (sem cadastro, com cadastro sem e com código, master, modo obrigatório e volta). Falta: Supabase de verdade e celular real.

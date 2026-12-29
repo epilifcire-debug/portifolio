@@ -11,7 +11,14 @@ export async function etapaPendente(): Promise<Etapa> {
   const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (error) throw error;
   if (data.currentLevel === "aal2") return "ok";
-  return data.nextLevel === "aal2" ? "codigo" : "cadastrar";
+  if (data.nextLevel === "aal2") return "codigo";
+  // sem autenticador: só o admin precisa cadastrar (conta comum não tem nada de admin para proteger)
+  const { data: u } = await supabase.auth.getUser();
+  const [{ data: master }, { data: admin }] = await Promise.all([
+    supabase.rpc("is_admin_master"),
+    u.user ? supabase.rpc("has_role", { _user_id: u.user.id, _role: "admin" }) : Promise.resolve({ data: false }),
+  ]);
+  return master || admin ? "cadastrar" : "ok";
 }
 
 // Cadastro que ficou pela metade (QR gerado, código nunca confirmado) impede outro com o mesmo nome.
@@ -24,6 +31,7 @@ async function limparPendentes() {
 
 function mensagem(e: unknown) {
   const t = String((e as { message?: string })?.message ?? e ?? "");
+  if (t === "sem-fator") return "Não encontrei o autenticador desta conta. Saia e entre de novo.";
   if (/rate|too many|429/i.test(t)) return "Muitas tentativas. Espere alguns minutos e tente de novo.";
   if (/invalid|code|totp|challenge/i.test(t)) return "Código incorreto. Confira se o horário do celular está automático e tente de novo.";
   return "Não deu para conferir agora. Verifique a internet e tente de novo.";
@@ -47,11 +55,12 @@ export function SegundaEtapa({ modo, onPronto, onSair }: { modo: Exclude<Etapa, 
           const { data, error } = await supabase.auth.mfa.listFactors();
           if (error) throw error;
           const f = data.totp.find((x) => x.status === "verified");
-          if (vivo) setFator(f ? { id: f.id } : null);
+          if (!f) throw new Error("sem-fator");
+          if (vivo) setFator({ id: f.id });
           return;
         }
         await limparPendentes();
-        const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "Google Authenticator", issuer: "EFC Tecnologia" });
+        const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: `Google Authenticator ${Date.now()}`, issuer: "EFC Tecnologia" });
         if (error) throw error;
         if (vivo) setFator({ id: data.id, qr: data.totp.qr_code, uri: data.totp.uri, segredo: data.totp.secret });
       } catch (e) {
