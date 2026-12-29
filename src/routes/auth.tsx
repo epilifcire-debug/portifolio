@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import CircuitBackground from "@/components/CircuitBackground";
 import { supabase } from "@/integrations/supabase/client";
 import { APP_VERSION } from "@/lib/version";
+import { SegundaEtapa, etapaPendente, type Etapa } from "@/components/admin/SegundaEtapa";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -25,10 +26,17 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [etapa, setEtapa] = useState<Exclude<Etapa, "ok"> | null>(null);
+
+  async function seguir() {
+    const falta = await etapaPendente();
+    if (falta === "ok") navigate({ to: "/admin", replace: true });
+    else setEtapa(falta);
+  }
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
-      if (data.session) navigate({ to: "/admin", replace: true });
+      if (data.session) seguir().catch(() => setEtapa("codigo"));
     });
   }, [navigate]);
 
@@ -39,7 +47,7 @@ function AuthPage() {
       if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        navigate({ to: "/admin", replace: true });
+        await seguir();
       } else {
         const { data, error } = await supabase.auth.signUp({
           email,
@@ -66,12 +74,23 @@ function AuthPage() {
       <div className="relative mx-auto w-full max-w-md px-4 py-16 sm:px-6">
         <div className="panel p-7">
           <h1 className="text-2xl font-bold text-foreground">
-            {mode === "signin" ? "Entrar no painel" : "Criar acesso"}
+            {etapa === "cadastrar" ? "Proteja o seu acesso" : etapa ? "Código do autenticador" : mode === "signin" ? "Entrar no painel" : "Criar acesso"}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Área restrita para configurar o portfólio.
           </p>
 
+          {etapa ? (
+            <SegundaEtapa
+              modo={etapa}
+              onPronto={() => navigate({ to: "/admin", replace: true })}
+              onSair={async () => {
+                await supabase.auth.signOut();
+                setEtapa(null);
+                setPassword("");
+              }}
+            />
+          ) : (
           <form className="mt-6 space-y-4" onSubmit={onSubmit}>
             <label className="block text-xs text-muted-foreground">
               E-mail
@@ -103,6 +122,7 @@ function AuthPage() {
               {mode === "signin" ? "Entrar" : "Criar conta"}
             </button>
           </form>
+          )}
 
         </div>
         <p className="mt-6 text-center text-xs text-muted-foreground">

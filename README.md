@@ -27,3 +27,6 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Duas etapas no painel (v1.4.0)
+O `/admin` pede a senha e o código do Google Authenticator (cadastro com QR na primeira vez). No Supabase, rodar `supabase/migrations/20261229000100_duas_etapas.sql`; depois do cadastro, `supabase/duas-etapas-obrigatoria.sql`. Detalhes e saída para celular perdido em `docs/duas-etapas.md`.
